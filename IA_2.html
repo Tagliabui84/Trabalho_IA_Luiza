@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA: Vantagens e Desvantagens</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f3ff;
+            --secondary: #7b00ff;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --light: #e0e0ff;
+            --accent: #ff00c8;
+            --warning: #ff3e3e;
+            --success: #00ff9d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--darker);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Tipografia */
+        h1, h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--light);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* Cabeçalho */
+        header {
+            background: linear-gradient(135deg, var(--dark), var(--darker));
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 300;
+        }
+
+        /* Navegação */
+        nav {
+            background-color: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0 1rem;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Seções */
+        .section {
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .alt-section {
+            background: linear-gradient(135deg, rgba(10, 10, 26, 0.8), rgba(5, 5, 16, 0.9));
+            border-top: 1px solid rgba(0, 243, 255, 0.1);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Grid de Conteúdo */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        /* Cards Futuristas */
+        .futuristic-card {
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(123, 0, 255, 0.1));
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 10px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+        }
+
+        .futuristic-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 243, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+
+        .hologram-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            animation: scan 2s infinite;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+            }
+            100% {
+                top: 100%;
+            }
+        }
+
+        .futuristic-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .futuristic-card ul {
+            list-style: none;
+        }
+
+        .futuristic-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .futuristic-card li::before {
+            content: '▸';
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Cards de Conteúdo */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(10, 10, 26, 0.8), rgba(5, 5, 16, 0.9));
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.05), rgba(123, 0, 255, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 243, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card.warning {
+            border-color: rgba(255, 62, 62, 0.3);
+        }
+
+        .card.warning:hover {
+            border-color: var(--warning);
+            box-shadow: 0 10px 20px rgba(255, 62, 62, 0.1);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .example {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(0, 243, 255, 0.05);
+            border-left: 3px solid var(--primary);
+            border-radius: 0 5px 5px 0;
+        }
+
+        .card.warning .example {
+            border-left-color: var(--warning);
+            background: rgba(255, 62, 62, 0.05);
+        }
+
+        /* Aplicações */
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .application-item {
+            background: linear-gradient(135deg, rgba(10, 10, 26, 0.8), rgba(5, 5, 16, 0.9));
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .application-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 243, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        .application-item h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .application-item ul {
+            list-style: none;
+        }
+
+        .application-item li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .application-item li::before {
+            content: '▸';
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Exemplos Reais */
+        .real-examples {
+            margin-top: 3rem;
+        }
+
+        .example-item {
+            display: flex;
+            margin-bottom: 2rem;
+            background: rgba(0, 243, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+        }
+
+        .example-icon {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            width: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--darker);
+        }
+
+        .example-content {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .example-content h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Chat IA */
+        .chat-container {
+            background: linear-gradient(135deg, rgba(10, 10, 26, 0.9), rgba(5, 5, 16, 0.95));
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(90deg, rgba(0, 243, 255, 0.1), rgba(123, 0, 255, 0.1));
+            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+        }
+
+        .ai-avatar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .pulse {
+            width: 12px;
+            height: 12px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 157, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 255, 157, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 157, 0);
+            }
+        }
+
+        .ai-avatar span {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .ai-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: var(--light);
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            display: flex;
+            max-width: 80%;
+        }
+
+        .ai-message {
+            align-self: flex-start;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-content {
+            padding: 1rem;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .ai-message .message-content {
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(123, 0, 255, 0.1));
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-top-left-radius: 0;
+        }
+
+        .user-message .message-content {
+            background: linear-gradient(135deg, rgba(255, 0, 200, 0.1), rgba(123, 0, 255, 0.1));
+            border: 1px solid rgba(255, 0, 200, 0.2);
+            border-top-right-radius: 0;
+        }
+
+        .chat-input-container {
+            display: flex;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(0, 243, 255, 0.2);
+            gap: 10px;
+        }
+
+        #userInput {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            background: rgba(10, 10, 26, 0.8);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 8px;
+            color: var(--light);
+            font-family: 'Exo 2', sans-serif;
+        }
+
+        #userInput:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        #sendButton {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 8px;
+            color: var(--darker);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #sendButton:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 243, 255, 0.3);
+        }
+
+        .suggested-questions {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(0, 243, 255, 0.2);
+            background: rgba(5, 5, 16, 0.5);
+        }
+
+        .suggested-questions p {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .question-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chip {
+            padding: 0.5rem 1rem;
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 20px;
+            color: var(--light);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chip:hover {
+            background: rgba(0, 243, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Recursos */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .resource-card {
+            background: linear-gradient(135deg, rgba(10, 10, 26, 0.8), rgba(5, 5, 16, 0.9));
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 243, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        .resource-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .resource-card ul {
+            list-style: none;
+        }
+
+        .resource-card li {
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+        }
+
+        .resource-card a {
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .resource-card a::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        .resource-card a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        /* Rodapé */
+        footer {
+            background: linear-gradient(135deg, var(--dark), var(--darker));
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(0, 243, 255, 0.2);
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            color: var(--light);
+            opacity: 0.7;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .applications-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            .message {
+                max-width: 90%;
+            }
+            
+            .chat-messages {
+                height: 300px;
+            }
+            
+            .example-item {
+                flex-direction: column;
+            }
+            
+            .example-icon {
+                width: 100%;
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                width: 95%;
+                padding: 0 10px;
+            }
+            
+            .section {
+                padding: 2rem 0;
+            }
+            
+            .futuristic-card, .card, .application-item, .resource-card {
+                padding: 1rem;
+            }
+            
+            .chat-input-container {
+                flex-direction: column;
+            }
+            
+            #sendButton {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container">
+            <h1>INTELIGÊNCIA ARTIFICIAL</h1>
+            <p>Explorando o Futuro da Tecnologia</p>
+        </div>
+    </header>
+
+    <!-- Navegação -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#introducao">Introdução</a></li>
+                <li><a href="#vantagens">Vantagens</a></li>
+                <li><a href="#desvantagens">Desvantagens</a></li>
+                <li><a href="#aplicacoes">Aplicações</a></li>
+                <li><a href="#exemplos">Exemplos Reais</a></li>
+                <li><a href="#ia-interativa">IA Interativa</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main>
+        <!-- Seção de Introdução -->
+        <section id="introducao" class="section">
+            <div class="container">
+                <h2>O que é Inteligência Artificial?</h2>
+                <div class="content-grid">
+                    <div class="text-content">
+                        <p>A Inteligência Artificial (IA) refere-se à simulação de processos de inteligência humana por máquinas, especialmente sistemas de computador. Esses processos incluem aprendizado, raciocínio, auto-correção e percepção.</p>
+                        <p>A IA está transformando rapidamente nossa sociedade, afetando desde como trabalhamos até como nos comunicamos e tomamos decisões. Este site explora as vantagens, desvantagens e aplicações práticas dessa tecnologia revolucionária.</p>
+                    </div>
+                    <div class="image-content">
+                        <div class="futuristic-card">
+                            <div class="hologram-effect"></div>
+                            <h3>IA em Números</h3>
+                            <ul>
+                                <li>Mercado global de IA: US$ 327,5 bilhões (2021)</li>
+                                <li>Previsão para 2028: US$ 1,3 trilhão</li>
+                                <li>85% das empresas implementarão IA até 2025</li>
+                                <li>37% das organizações já usam IA</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Vantagens -->
+        <section id="vantagens" class="section alt-section">
+            <div class="container">
+                <h2>Vantagens da Inteligência Artificial</h2>
+                <div class="cards-container">
+                    <div class="card">
+                        <div class="card-icon">⚡</div>
+                        <h3>Eficiência e Velocidade</h3>
+                        <p>IA pode processar grandes volumes de dados muito mais rápido que humanos, realizando tarefas complexas em segundos.</p>
+                        <div class="example">
+                            <strong>Exemplo:</strong> Sistemas de análise financeira que processam milhões de transações para detectar fraudes.
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🔍</div>
+                        <h3>Precisão e Redução de Erros</h3>
+                        <p>Algoritmos de IA podem executar tarefas com precisão extrema, reduzindo significativamente os erros humanos.</p>
+                        <div class="example">
+                            <strong>Exemplo:</strong> Sistemas de diagnóstico médico que identificam doenças com maior precisão que especialistas humanos.
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🤖</div>
+                        <h3>Automação de Tarefas Repetitivas</h3>
+                        <p>IA pode assumir tarefas monótonas e repetitivas, liberando humanos para trabalhos mais criativos e estratégicos.</p>
+                        <div class="example">
+                            <strong>Exemplo:</strong> Chatbots que atendem clientes 24/7, resolvendo problemas comuns sem intervenção humana.
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">💡</div>
+                        <h3>Tomada de Decisão Baseada em Dados</h3>
+                        <p>IA analisa padrões complexos em grandes conjuntos de dados para oferecer insights valiosos para decisões.</p>
+                        <div class="example">
+                            <strong>Exemplo:</strong> Sistemas de recomendação da Netflix e Amazon que personalizam experiências para cada usuário.
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🌍</div>
+                        <h3>Disponibilidade 24/7</h3>
+                        <p>Sistemas de IA podem operar continuamente sem fadiga, oferecendo serviços ininterruptos.</p>
+                        <div class="example">
+                            <strong>Exemplo:</strong> Assistentes virtuais como Siri e Alexa disponíveis a qualquer momento para ajudar os usuários.
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🚀</div>
+                        <h3>Inovação em Pesquisa e Desenvolvimento</h3>
+                        <p>IA acelera descobertas científicas simulando experimentos e analisando dados de pesquisa.</p>
+                        <div class="example">
+                            <strong>Exemplo:</strong> IA usada para identificar novos medicamentos e tratamentos médicos mais rapidamente.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Desvantagens -->
+        <section id="desvantagens" class="section">
+            <div class="container">
+                <h2>Desvantagens e Desafios da IA</h2>
+                <div class="cards-container">
+                    <div class="card warning">
+                        <div class="card-icon">💸</div>
+                        <h3>Alto Custo de Implementação</h3>
+                        <p>Desenvolver, implementar e manter sistemas de IA pode ser extremamente caro, limitando o acesso a grandes empresas.</p>
+                    </div>
+                    <div class="card warning">
+                        <div class="card-icon">👷</div>
+                        <h3>Substituição de Empregos</h3>
+                        <p>A automação através da IA pode eliminar milhões de empregos, especialmente em setores baseados em tarefas repetitivas.</p>
+                    </div>
+                    <div class="card warning">
+                        <div class="card-icon">🤔</div>
+                        <h3>Falta de Criatividade e Empatia</h3>
+                        <p>IA carece de criatividade genuína, intuição humana e capacidade de compreensão emocional profunda.</p>
+                    </div>
+                    <div class="card warning">
+                        <div class="card-icon">⚖️</div>
+                        <h3>Vieses e Discriminação</h3>
+                        <p>Algoritmos de IA podem perpetuar e até amplificar vieses sociais presentes nos dados de treinamento.</p>
+                    </div>
+                    <div class="card warning">
+                        <div class="card-icon">🔒</div>
+                        <h3>Questões de Privacidade e Segurança</h3>
+                        <p>Sistemas de IA que coletam e analisam dados pessoais representam riscos significativos à privacidade.</p>
+                    </div>
+                    <div class="card warning">
+                        <div class="card-icon">🌐</div>
+                        <h3>Dependência Excessiva da Tecnologia</h3>
+                        <p>A crescente dependência de sistemas de IA pode reduzir habilidades humanas e capacidade de tomada de decisão independente.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Aplicações -->
+        <section id="aplicacoes" class="section alt-section">
+            <div class="container">
+                <h2>Aplicações da IA no Mundo Real</h2>
+                <div class="applications-grid">
+                    <div class="application-item">
+                        <h3>🏥 Saúde</h3>
+                        <ul>
+                            <li>Diagnóstico de doenças por imagem</li>
+                            <li>Descoberta de novos medicamentos</li>
+                            <li>Cirurgia robótica assistida</li>
+                            <li>Monitoramento remoto de pacientes</li>
+                        </ul>
+                    </div>
+                    <div class="application-item">
+                        <h3>🚗 Transporte</h3>
+                        <ul>
+                            <li>Veículos autônomos</li>
+                            <li>Otimização de rotas de entrega</li>
+                            <li>Sistemas de tráfego inteligentes</li>
+                            <li>Manutenção preditiva</li>
+                        </ul>
+                    </div>
+                    <div class="application-item">
+                        <h3>🏦 Finanças</h3>
+                        <ul>
+                            <li>Detecção de fraudes</li>
+                            <li>Assessoria de investimentos</li>
+                            <li>Avaliação de crédito</li>
+                            <li>Atendimento ao cliente automatizado</li>
+                        </ul>
+                    </div>
+                    <div class="application-item">
+                        <h3>🛒 Varejo</h3>
+                        <ul>
+                            <li>Sistemas de recomendação</li>
+                            <li>Gestão de estoque</li>
+                            <li>Análise de comportamento do cliente</li>
+                            <li>Chatbots de atendimento</li>
+                        </ul>
+                    </div>
+                    <div class="application-item">
+                        <h3>🎓 Educação</h3>
+                        <ul>
+                            <li>Tutores inteligentes personalizados</li>
+                            <li>Correção automática de tarefas</li>
+                            <li>Detecção de plágio</li>
+                            <li>Adaptação de conteúdo ao aluno</li>
+                        </ul>
+                    </div>
+                    <div class="application-item">
+                        <h3>🏭 Indústria</h3>
+                        <ul>
+                            <li>Controle de qualidade automatizado</li>
+                            <li>Manutenção preditiva de equipamentos</li>
+                            <li>Otimização da cadeia de suprimentos</li>
+                            <li>Robótica industrial avançada</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Exemplos Reais -->
+        <section id="exemplos" class="section">
+            <div class="container">
+                <h2>Exemplos Reais de IA no Mundo</h2>
+                <p class="subtitle">Conheça aplicações práticas de IA que já estão transformando nosso dia a dia</p>
+                
+                <div class="real-examples">
+                    <div class="example-item">
+                        <div class="example-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="example-content">
+                            <h4>Assistentes Virtuais</h4>
+                            <p>Siri (Apple), Alexa (Amazon) e Google Assistant usam processamento de linguagem natural para entender e responder a comandos de voz, controlar dispositivos domésticos inteligentes e fornecer informações.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-item">
+                        <div class="example-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="example-content">
+                            <h4>Carros Autônomos</h4>
+                            <p>Tesla, Waymo (Google) e outras empresas desenvolvem veículos que usam IA para navegar, detectar obstáculos e tomar decisões de direção em tempo real.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-item">
+                        <div class="example-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <div class="example-content">
+                            <h4>Diagnóstico Médico</h4>
+                            <p>Sistemas como IBM Watson Health analisam imagens médicas (radiografias, ressonâncias) para detectar doenças como câncer com alta precisão, auxiliando médicos no diagnóstico.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-item">
+                        <div class="example-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="example-content">
+                            <h4>Recomendações Personalizadas</h4>
+                            <p>Netflix, Amazon e Spotify usam algoritmos de IA para analisar seu comportamento e recomendar filmes, produtos e músicas baseados em seus gostos pessoais.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-item">
+                        <div class="example-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="example-content">
+                            <h4>Detecção de Fraudes</h4>
+                            <p>Bancos e empresas de cartão de crédito usam IA para analisar padrões de transações e identificar atividades suspeitas em tempo real, protegendo contra fraudes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-item">
+                        <div class="example-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <div class="example-content">
+                            <h4>Tradução Automática</h4>
+                            <p>Google Translate e DeepL usam redes neurais para fornecer traduções cada vez mais precisas entre idiomas, quebrando barreiras linguísticas globais.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção da IA Interativa -->
+        <section id="ia-interativa" class="section alt-section">
+            <div class="container">
+                <h2>Converse com nossa IA</h2>
+                <p class="subtitle">Faça perguntas sobre Inteligência Artificial e tire suas dúvidas em tempo real</p>
+                
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="ai-avatar">
+                            <div class="pulse"></div>
+                            <span>IA</span>
+                        </div>
+                        <div class="ai-status">
+                            <span class="status-indicator"></span>
+                            Online
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai-message">
+                            <div class="message-content">
+                                <p>Olá! Sou sua assistente de IA. Posso responder perguntas sobre inteligência artificial, suas vantagens, desvantagens e aplicações. Como posso ajudar você hoje?</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <input type="text" id="userInput" placeholder="Digite sua pergunta sobre IA...">
+                        <button id="sendButton">Enviar</button>
+                    </div>
+                    
+                    <div class="suggested-questions">
+                        <p>Perguntas sugeridas:</p>
+                        <div class="question-chips">
+                            <button class="chip" data-question="Quais são as principais vantagens da IA?">Vantagens da IA</button>
+                            <button class="chip" data-question="Quais empregos a IA pode substituir?">IA e empregos</button>
+                            <button class="chip" data-question="Como a IA é usada na medicina?">IA na medicina</button>
+                            <button class="chip" data-question="Quais são os riscos éticos da IA?">Riscos éticos</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Recursos -->
+        <section id="recursos" class="section">
+            <div class="container">
+                <h2>Recursos para Aprofundamento</h2>
+                <p>Explore estes recursos para aprender mais sobre Inteligência Artificial:</p>
+                
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <h3>Artigos e Publicações</h3>
+                        <ul>
+                            <li><a href="https://www.nature.com/articles/s41586-021-03843-2" target="_blank">Nature - Avanços em IA</a></li>
+                            <li><a href="https://www.sciencedirect.com/science/article/pii/S0004370221000862" target="_blank">Artificial Intelligence Journal</a></li>
+                            <li><a href="https://arxiv.org/list/cs.AI/recent" target="_blank">arXiv - Pesquisas Recentes em IA</a></li>
+                            <li><a href="https://hbr.org/topic/artificial-intelligence" target="_blank">Harvard Business Review - IA</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <h3>Cursos Online</h3>
+                        <ul>
+                            <li><a href="https://www.coursera.org/learn/machine-learning" target="_blank">Machine Learning - Andrew Ng (Coursera)</a></li>
+                            <li><a href="https://www.edx.org/learn/artificial-intelligence" target="_blank">IA Fundamentais (edX)</a></li>
+                            <li><a href="https://www.udacity.com/course/ai-artificial-intelligence-nanodegree--nd898" target="_blank">Nanodegree em IA (Udacity)</a></li>
+                            <li><a href="https://www.khanacademy.org/computing/computer-science/artificial-intelligence" target="_blank">Introdução à IA (Khan Academy)</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <h3>Organizações e Institutos</h3>
+                        <ul>
+                            <li><a href="https://openai.com/" target="_blank">OpenAI</a></li>
+                            <li><a href="https://deepmind.com/" target="_blank">Google DeepMind</a></li>
+                            <li><a href="https://www.aaai.org/" target="_blank">Associação para o Avanço da IA (AAAI)</a></li>
+                            <li><a href="https://futureoflife.org/" target="_blank">Future of Life Institute</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <h3>Ferramentas e Frameworks</h3>
+                        <ul>
+                            <li><a href="https://www.tensorflow.org/" target="_blank">TensorFlow</a></li>
+                            <li><a href="https://pytorch.org/" target="_blank">PyTorch</a></li>
+                            <li><a href="https://scikit-learn.org/" target="_blank">Scikit-learn</a></li>
+                            <li><a href="https://keras.io/" target="_blank">Keras</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <p>Site Educacional sobre Inteligência Artificial - Desenvolvido para fins educacionais</p>
+            <p>© 2025 - Todos os direitos reservados TGTADS</p>
+            <p>Análise e Desenvolvimento de Sistemas</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos do chat
+            const chatMessages = document.getElementById('chatMessages');
+            const userInput = document.getElementById('userInput');
+            const sendButton = document.getElementById('sendButton');
+            const questionChips = document.querySelectorAll('.chip');
+            
+            // Base de conhecimento da IA
+            const knowledgeBase = {
+                'vantagens': {
+                    title: 'Vantagens da IA',
+                    content: `As principais vantagens da Inteligência Artificial incluem:
+                    • <strong>Eficiência e velocidade</strong> no processamento de dados
+                    • <strong>Precisão e redução de erros</strong> em tarefas repetitivas
+                    • <strong>Automação</strong> de tarefas monótonas
+                    • <strong>Tomada de decisão baseada em dados</strong>
+                    • <strong>Disponibilidade 24/7</strong> sem fadiga
+                    • <strong>Inovação</strong> em pesquisa e desenvolvimento
+                    
+                    <strong>Exemplos reais:</strong> Assistentes virtuais (Siri, Alexa), diagnósticos médicos precisos, detecção de fraudes em tempo real.`
+                },
+                'desvantagens': {
+                    title: 'Desvantagens da IA',
+                    content: `As principais desvantagens e desafios da IA incluem:
+                    • <strong>Alto custo</strong> de implementação
+                    • <strong>Substituição de empregos</strong> em setores automatizáveis
+                    • <strong>Falta de criatividade e empatia</strong> genuínas
+                    • <strong>Vieses e discriminação</strong> algorítmica
+                    • <strong>Questões de privacidade</strong> e segurança de dados
+                    • <strong>Dependência excessiva</strong> da tecnologia
+                    
+                    É importante desenvolver e implementar IA de forma ética e responsável para mitigar esses riscos.`
+                },
+                'aplicacoes': {
+                    title: 'Aplicações da IA',
+                    content: `A IA tem aplicações em diversos setores:
+                    • <strong>Saúde:</strong> Diagnóstico por imagem, descoberta de medicamentos
+                    • <strong>Transporte:</strong> Veículos autônomos, otimização de rotas
+                    • <strong>Finanças:</strong> Detecção de fraudes, assessoria de investimentos
+                    • <strong>Varejo:</strong> Sistemas de recomendação, gestão de estoque
+                    • <strong>Educação:</strong> Tutores inteligentes, correção automática
+                    • <strong>Indústria:</strong> Controle de qualidade, manutenção preditiva
+                    
+                    Essas aplicações estão transformando radicalmente como vivemos e trabalhamos.`
+                },
+                'saude': {
+                    title: 'IA na Saúde',
+                    content: `Na área da saúde, a IA está revolucionando:
+                    • <strong>Diagnóstico por imagem:</strong> Algoritmos detectam câncer, fraturas e outras condições com alta precisão
+                    • <strong>Descoberta de medicamentos:</strong> IA acelera a identificação de compostos promissores
+                    • <strong>Cirurgia robótica:</strong> Sistemas como o Da Vinci permitem procedimentos mais precisos
+                    • <strong>Monitoramento remoto:</strong> Dispositivos vestíveis com IA detectam problemas precocemente
+                    • <strong>Medicina personalizada:</strong> IA analisa dados genéticos para tratamentos personalizados
+                    
+                    <strong>Exemplo real:</strong> IBM Watson Health ajuda oncologistas a identificar tratamentos personalizados para câncer.`
+                },
+                'emprego': {
+                    title: 'IA e Empregos',
+                    content: `A IA impacta o mercado de trabalho de várias formas:
+                    • <strong>Empregos em risco:</strong> Caixas, operadores de telemarketing, motoristas, analistas de dados básicos
+                    • <strong>Novas oportunidades:</strong> Engenheiros de IA, cientistas de dados, especialistas em ética de IA
+                    • <strong>Transformação de funções:</strong> Profissionais precisam se adaptar e desenvolver novas habilidades
+                    • <strong>Estudos estimam</strong> que até 30% das horas trabalhadas globalmente poderiam ser automatizadas até 2030
+                    
+                    A chave é a requalificação e adaptação à nova realidade do trabalho.`
+                },
+                'etica': {
+                    title: 'Ética na IA',
+                    content: `As principais questões éticas da IA incluem:
+                    • <strong>Transparência:</strong> Como tomar decisões explicáveis
+                    • <strong>Privacidade:</strong> Proteção de dados pessoais
+                    • <strong>Vieses:</strong> Como evitar discriminação algorítmica
+                    • <strong>Responsabilidade:</strong> Quem é responsável por erros da IA
+                    • <strong>Controle humano:</strong> Manter humanos no loop de decisões importantes
+                    • <strong>Impacto social:</strong> Como distribuir benefícios da IA equitativamente
+                    
+                    Muitos países estão desenvolvendo regulamentações para garantir o uso ético da IA.`
+                },
+                'futuro': {
+                    title: 'Futuro da IA',
+                    content: `As tendências futuras da IA incluem:
+                    • <strong>IA explicável:</strong> Sistemas que podem explicar seu raciocínio
+                    • <strong>IA geral artificial:</strong> Sistemas com inteligência similar à humana
+                    • <strong>Neurotecnologia:</strong> Interfaces cérebro-computador
+                    • <strong>IA quântica:</strong> Combinação com computação quântica
+                    • <strong>IA criativa:</strong> Sistemas que geram arte, música e literatura
+                    • <strong>Regulamentação:</strong> Marcos legais para governar o desenvolvimento e uso da IA
+                    
+                    Especialistas preveem que a IA continuará a avançar rapidamente nas próximas décadas.`
+                },
+                'aprendizado': {
+                    title: 'Como a IA Aprende',
+                    content: `A IA aprende principalmente através de:
+                    • <strong>Aprendizado supervisionado:</strong> Usa dados rotulados para treinar modelos
+                    • <strong>Aprendizado não supervisionado:</strong> Identifica padrões em dados não rotulados
+                    • <strong>Aprendizado por reforço:</strong> Aprende através de tentativa e erro com recompensas
+                    • <strong>Redes neurais profundas:</strong> Modelos inspirados no cérebro humano
+                    • <strong>Processamento de linguagem natural:</strong> Permite que máquinas entendam linguagem humana
+                    • <strong>Visão computacional:</strong> Capacita máquinas a "ver" e interpretar imagens
+                    
+                    O sucesso do aprendizado depende da qualidade e quantidade dos dados de treinamento.`
+                },
+                'default': {
+                    title: 'Sobre IA',
+                    content: `Inteligência Artificial (IA) é um campo da ciência da computação dedicado a criar máquinas capazes de realizar tarefas que normalmente requerem inteligência humana. Isso inclui aprendizado, raciocínio, percepção, resolução de problemas e compreensão de linguagem.
+                    
+                    A IA pode ser classificada em:
+                    • <strong>IA Fraca:</strong> Projetada para tarefas específicas (como reconhecimento de voz)
+                    • <strong>IA Forte:</strong> Sistemas com inteligência geral, semelhante à humana (ainda teórica)
+                    
+                    Se você tem perguntas específicas sobre vantagens, desvantagens, aplicações ou qualquer outro aspecto da IA, estou aqui para ajudar!`
+                }
+            };
+            
+            // Palavras-chave para identificar perguntas
+            const keywords = {
+                'vantagens': ['vantagem', 'benefício', 'positivo', 'prós', 'vantagens'],
+                'desvantagens': ['desvantagem', 'risco', 'problema', 'negativo', 'contras', 'desvantagens'],
+                'aplicacoes': ['aplicação', 'uso', 'utilização', 'aplica', 'aplicacoes'],
+                'saude': ['saúde', 'médico', 'hospital', 'doença', 'diagnóstico', 'medicina'],
+                'emprego': ['emprego', 'trabalho', 'profissão', 'ocupação', 'desemprego', 'emprego'],
+                'etica': ['ética', 'moral', 'responsabilidade', 'viés', 'discriminação', 'ético'],
+                'futuro': ['futuro', 'tendência', 'evolução', 'avanço', 'futuro'],
+                'aprendizado': ['aprende', 'aprendizado', 'treinamento', 'dados', 'algoritmo', 'aprendizado']
+            };
+            
+            // Função para adicionar mensagem ao chat
+            function addMessage(content, isUser = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${isUser ? 'user-message' : 'ai-message'}`;
+                
+                const messageContent = document.createElement('div');
+                messageContent.className = 'message-content';
+                
+                const messageText = document.createElement('p');
+                messageText.innerHTML = content;
+                
+                messageContent.appendChild(messageText);
+                messageDiv.appendChild(messageContent);
+                chatMessages.appendChild(messageDiv);
+                
+                // Rolagem automática para a última mensagem
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Função para processar a pergunta do usuário
+            function processQuestion(question) {
+                // Converter para minúsculas para facilitar a comparação
+                const lowerQuestion = question.toLowerCase();
+                
+                // Verificar palavras-chave
+                let topic = 'default';
+                
+                for (const [key, words] of Object.entries(keywords)) {
+                    if (words.some(word => lowerQuestion.includes(word))) {
+                        topic = key;
+                        break;
+                    }
+                }
+                
+                // Adicionar resposta da IA
+                setTimeout(() => {
+                    addMessage(knowledgeBase[topic].content);
+                }, 1000);
+            }
+            
+            // Evento de clique no botão enviar
+            sendButton.addEventListener('click', function() {
+                const question = userInput.value.trim();
+                
+                if (question) {
+                    // Adicionar pergunta do usuário
+                    addMessage(question, true);
+                    
+                    // Limpar campo de entrada
+                    userInput.value = '';
+                    
+                    // Processar pergunta
+                    processQuestion(question);
+                }
+            });
+            
+            // Evento de pressionar Enter no campo de entrada
+            userInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendButton.click();
+                }
+            });
+            
+            // Evento para os chips de perguntas sugeridas
+            questionChips.forEach(chip => {
+                chip.addEventListener('click', function() {
+                    const question = this.getAttribute('data-question');
+                    userInput.value = question;
+                    sendButton.click();
+                });
+            });
+            
+            // Efeito de digitação para a mensagem inicial
+            function typeWriter(element, text, speed = 30) {
+                let i = 0;
+                element.innerHTML = '';
+                
+                function typing() {
+                    if (i < text.length) {
+                        element.innerHTML += text.charAt(i);
+                        i++;
+                        setTimeout(typing, speed);
+                    }
+                }
+                
+                typing();
+            }
+            
+            // Aplicar efeito de digitação na mensagem inicial
+            const initialMessage = document.querySelector('.ai-message .message-content p');
+            const initialText = initialMessage.textContent;
+            typeWriter(initialMessage, initialText);
+            
+            // Efeito de scroll suave para links de navegação
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
